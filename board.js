@@ -28,6 +28,7 @@ function draw() {
     const words = plain([".item", ".fault", ".by span"].map((part) => tag.querySelector(part).textContent).join(" "));
     tag.hidden = !((here === "all" || status(tag) === here) && words.includes(query));
     if (!tag.hidden) shown += 1;
+    tag.querySelector(".hang use").setAttribute("href", `#hang-${status(tag)}`);
   }
 
   for (const link of document.querySelectorAll(".places a")) {
@@ -39,6 +40,7 @@ function draw() {
 
   $("#place").textContent = places[here];
   $("#none").hidden = shown > 0;
+  $("#print").hidden = shown === 0;
   $("#clear").hidden = query === "";
   $("#none-text").textContent = query === ""
     ? "Nothing here right now."
@@ -122,7 +124,7 @@ form.addEventListener("submit", (event) => {
   // Copying a tag and setting textContent means typed text can never become markup.
   const tag = tags.firstElementChild.cloneNode(true);
   const [item, fault, by] = textFields.map((field) => field.value.trim());
-  tag.querySelector("use").setAttribute("href", `#${$("#kind").value}`);
+  tag.querySelector(".thing use").setAttribute("href", `#${$("#kind").value}`);
   tag.querySelector(".item").textContent = item;
   tag.querySelector(".fault").textContent = fault;
   tag.querySelector(".by span").textContent = by;
