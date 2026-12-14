@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+    <title>Mendery, repairs on the board</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="board.js" defer></script>
+  </head>
+  <body>
+    <svg class="sprite" width="0" height="0" aria-hidden="true">
+      <symbol id="toaster" viewBox="0 0 112 112"><path d="M34 20h36v30H34z" fill="#e8b04a"/><path d="M34 20h36v6H34z" fill="#9a5f1e"/><path d="M14 44q0-10 10-10h60q10 0 10 10v44H14z" fill="#8fb8c9"/><path d="M26 34h52v8H26z" fill="#262a2c"/><path d="M94 52h10v8H94z" fill="#262a2c"/><circle cx="30" cy="72" r="7" fill="#ffffff"/><path d="M20 88h12v6H20zM76 88h12v6H76z" fill="#262a2c"/></symbol>
+      <symbol id="lamp" viewBox="0 0 112 112"><path d="M30 92 50 56 34 28" fill="none" stroke="#262a2c" stroke-width="5" stroke-linejoin="round"/><path d="M34 12 78 34 62 62 20 38z" fill="#9c1f5c"/><circle cx="66" cy="50" r="9" fill="#f6d365"/><path d="M12 92h44v8H12z" fill="#262a2c"/><circle cx="50" cy="56" r="6" fill="#ffffff" stroke="#262a2c" stroke-width="4"/></symbol>
+      <symbol id="radio" viewBox="0 0 112 112"><path d="M78 36 96 8" stroke="#262a2c" stroke-width="4"/><path d="M8 36h96v58H8z" fill="#3f8f7a"/><circle cx="36" cy="65" r="20" fill="#262a2c"/><circle cx="36" cy="65" r="11" fill="#cfe5db"/><path d="M64 46h32v12H64z" fill="#f6d365"/><path d="M76 46v12" stroke="#9c1f5c" stroke-width="3"/><circle cx="72" cy="76" r="7" fill="#ffffff"/><circle cx="90" cy="76" r="7" fill="#ffffff"/></symbol>
+      <symbol id="kettle" viewBox="0 0 112 112"><path d="M72 30c30-6 34 42 10 46" fill="none" stroke="#262a2c" stroke-width="8"/><path d="M28 34h46l10 54H18z" fill="#b9c6c8"/><path d="M28 44 8 34l12 30z" fill="#b9c6c8"/><path d="M28 26h46v8H28z" fill="#262a2c"/><circle cx="51" cy="21" r="6" fill="#262a2c"/><path d="M14 88h74v9H14z" fill="#262a2c"/><path d="M46 52h10v24H46z" fill="#8fd0e0"/></symbol>
+      <symbol id="bicycle" viewBox="0 0 112 112"><g fill="none" stroke="#262a2c" stroke-width="5"><circle cx="26" cy="76" r="20"/><circle cx="86" cy="76" r="20"/></g><path d="M26 76 42 44h32L56 76zM42 44l14 32M86 76 72 32" fill="none" stroke="#9c1f5c" stroke-width="5" stroke-linejoin="round"/><path d="M66 30h16M32 38h18" stroke="#262a2c" stroke-width="6" stroke-linecap="round"/></symbol>
+      <symbol id="clock" viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="#f6d365"/><circle cx="56" cy="56" r="36" fill="#ffffff"/><path d="M56 32v24l16 10" fill="none" stroke="#262a2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 22v6M56 84v6M22 56h6M84 56h6" stroke="#262a2c" stroke-width="3"/></symbol>
+      <symbol id="other" viewBox="0 0 112 112"><path d="M40 34V22h32v12" fill="none" stroke="#262a2c" stroke-width="6"/><path d="M10 34h92v24H10z" fill="#9c1f5c"/><path d="M10 58h92v36H10z" fill="#7d1849"/><path d="M48 50h16v16H48z" fill="#f6d365"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M8 3h8l-1 7 4 4H5l4-4zM12 14v7"/></symbol>
+    </svg>
+    <div class="page">
+      <div class="side">
+        <div class="brand"><svg aria-hidden="true"><use href="#other"/></svg>Mendery</div>
+        <nav class="places" aria-label="Repairs by status">
+          <ul>
+              <li><a href="#all" aria-current="true">Everything <span class="number">6</span></a></li>
+              <li><a href="#bench">On the bench <span class="number">3</span></a></li>
+              <li><a href="#waiting">Needs a part <span class="number">2</span></a></li>
+              <li><a href="#ready">Ready to collect <span class="number">1</span></a></li>
+          </ul>
+        </nav>
+        <p class="note">Example data. Changes last until you reload.</p>
+      </div>
+      <header class="head">
+        <div class="search">
+          <label for="search">Search repairs</label>
+          <input id="search" type="search" autocomplete="off">
+        </div>
+        <p class="who"><strong>Wanjiru Otieno</strong>Running the bench</p>
+        <div class="buttons">
+          <button class="button" id="print" type="button">Print the tags</button>
+          <button class="button main-one" id="add" type="button">Add a repair</button>
+        </div>
+      </header>
+      <main class="main">
+        <section class="board" aria-labelledby="place">
+          <h1 id="place">Everything</h1>
+          <ul class="tags">
+              <li class="tag">
+                <svg class="thing" aria-hidden="true"><use href="#toaster"/></svg>
+                <h2 class="item">Toaster</h2>
+                <div>
+                  <p class="fault">The lever won’t stay down</p>
+                  <p class="by">Brought in by <span>Achieng</span></p>
+                </div>
+                <div class="row">
+                  <select aria-label="Status of Toaster"><option value="bench">On the bench</option><option value="waiting" selected>Needs a part</option><option value="ready">Ready to collect</option></select>
+                  <button class="pin" type="button" aria-pressed="false" aria-label="Pin Toaster to the top"><svg aria-hidden="true"><use href="#pin"/></svg></button>
+                </div>
+              </li>
+              <li class="tag">
+                <svg class="thing" aria-hidden="true"><use href="#lamp"/></svg>
+                <h2 class="item">Desk lamp</h2>
+                <div>
+                  <p class="fault">Flickers when you move the neck</p>
+                  <p class="by">Brought in by <span>Kamau</span></p>
+                </div>
+                <div class="row">
+                  <select aria-label="Status of Desk lamp"><option value="bench" selected>On the bench</option><option value="waiting">Needs a part</option><option value="ready">Ready to collect</option></select>
+                  <button class="pin" type="button" aria-pressed="false" aria-label="Pin Desk lamp to the top"><svg aria-hidden="true"><use href="#pin"/></svg></button>
+                </div>
+              </li>
+              <li class="tag">
+                <svg class="thing" aria-hidden="true"><use href="#radio"/></svg>
+                <h2 class="item">Kitchen radio</h2>
+                <div>
+                  <p class="fault">Crackles on every station</p>
+                  <p class="by">Brought in by <span>Fatuma</span></p>
+                </div>
+                <div class="row">
+                  <select aria-label="Status of Kitchen radio"><option value="bench" selected>On the bench</option><option value="waiting">Needs a part</option><option value="ready">Ready to collect</option></select>
+                  <button class="pin" type="button" aria-pressed="false" aria-label="Pin Kitchen radio to the top"><svg aria-hidden="true"><use href="#pin"/></svg></button>
+                </div>
+              </li>
+              <li class="tag">
+                <svg class="thing" aria-hidden="true"><use href="#kettle"/></svg>
+                <h2 class="item">Kettle</h2>
+                <div>
+                  <p class="fault">Switches off before it boils</p>
+                  <p class="by">Brought in by <span>Mutiso</span></p>
+                </div>
+                <div class="row">
+                  <select aria-label="Status of Kettle"><option value="bench">On the bench</option><option value="waiting">Needs a part</option><option value="ready" selected>Ready to collect</option></select>
+                  <button class="pin" type="button" aria-pressed="false" aria-label="Pin Kettle to the top"><svg aria-hidden="true"><use href="#pin"/></svg></button>
+                </div>
+              </li>
+              <li class="tag">
+                <svg class="thing" aria-hidden="true"><use href="#bicycle"/></svg>
+                <h2 class="item">Child’s bicycle</h2>
+                <div>
+                  <p class="fault">The back brake rubs</p>
+                  <p class="by">Brought in by <span>Njeri</span></p>
+                </div>
+                <div class="row">
+                  <select aria-label="Status of Child’s bicycle"><option value="bench" selected>On the bench</option><option value="waiting">Needs a part</option><option value="ready">Ready to collect</option></select>
+                  <button class="pin" type="button" aria-pressed="false" aria-label="Pin Child’s bicycle to the top"><svg aria-hidden="true"><use href="#pin"/></svg></button>
+                </div>
+              </li>
+              <li class="tag">
+                <svg class="thing" aria-hidden="true"><use href="#clock"/></svg>
+                <h2 class="item">Wall clock</h2>
+                <div>
+                  <p class="fault">Loses ten minutes a day</p>
+                  <p class="by">Brought in by <span>Baraka</span></p>
+                </div>
+                <div class="row">
+                  <select aria-label="Status of Wall clock"><option value="bench">On the bench</option><option value="waiting" selected>Needs a part</option><option value="ready">Ready to collect</option></select>
+                  <button class="pin" type="button" aria-pressed="false" aria-label="Pin Wall clock to the top"><svg aria-hidden="true"><use href="#pin"/></svg></button>
+                </div>
+              </li>
+          </ul>
+          <div class="none" id="none" hidden>
+            <p id="none-text"></p>
+            <button class="button" id="clear" type="button">Clear the search</button>
+          </div>
+        </section>
+        <div class="aside">
+          <section>
+            <h2>Notices</h2>
+            <ul>
+              <li><h3>Closed on Saturday</h3><p>The hall is booked for a wedding. We open again on Sunday.</p></li>
+              <li><h3>Fuses are back</h3><p>They’re in the fourth drawer, sorted by size.</p></li>
+              <li><h3>Bring a bag</h3><p>We’ve run out of boxes for finished repairs.</p></li>
+            </ul>
+          </section>
+          <section class="often">
+            <h2>Often brought in</h2>
+            <ul>
+              <li><svg aria-hidden="true"><use href="#kettle"/></svg><div><h3>Kettles</h3><p>Clean the lid switch first</p></div></li>
+              <li><svg aria-hidden="true"><use href="#lamp"/></svg><div><h3>Lamps</h3><p>Try a new bulb before the wiring</p></div></li>
+              <li><svg aria-hidden="true"><use href="#radio"/></svg><div><h3>Radios</h3><p>Check the batteries for leaks</p></div></li>
+              <li><svg aria-hidden="true"><use href="#bicycle"/></svg><div><h3>Bicycles</h3><p>Look for a bent wheel</p></div></li>
+            </ul>
+          </section>
+        </div>
+      </main>
+    </div>
+    <dialog class="box" id="box" aria-labelledby="box-title">
+      <form method="dialog" id="new-repair">
+        <h2 id="box-title">Add a repair</h2>
+        <div>
+          <label for="name">What is it?</label>
+          <input id="name" type="text" autocomplete="off" required aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div>
+          <label for="kind">Picture</label>
+          <select id="kind"><option value="other">Something else</option><option value="toaster">Toaster</option><option value="lamp">Lamp</option><option value="radio">Radio</option><option value="kettle">Kettle</option><option value="bicycle">Bicycle</option><option value="clock">Clock</option></select>
+        </div>
+        <div>
+          <label for="fault">What’s wrong with it?</label>
+          <input id="fault" type="text" autocomplete="off" required aria-describedby="fault-error">
+          <p class="error" id="fault-error" hidden></p>
+        </div>
+        <div>
+          <label for="by">Who brought it in?</label>
+          <input id="by" type="text" autocomplete="off" required aria-describedby="by-error">
+          <p class="error" id="by-error" hidden></p>
+        </div>
+        <div class="button-row">
+          <button class="button" id="cancel" type="button">Cancel</button>
+          <button class="button main-one" type="submit">Add it</button>
+        </div>
+      </form>
+    </dialog>
+    <p class="said" id="said" role="status"></p>
+  </body>
+</html>
