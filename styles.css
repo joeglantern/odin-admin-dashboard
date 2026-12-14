@@ -546,6 +546,7 @@ h2 {
   .head,
   .aside,
   .board #print,
+  .hang,
   .tag .row,
   .board h1 {
     display: none;
@@ -567,7 +568,14 @@ h2 {
     border: 1px solid var(--ink);
   }
 
+  /* A status goes out of date on paper, so a printed tag only gets its punched hole. */
   .tag::before {
-    content: none;
+    inset: 0.625rem auto auto calc(50% - 0.5rem);
+    width: 1rem;
+    height: 1rem;
+    background: none;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    clip-path: none;
   }
 }
